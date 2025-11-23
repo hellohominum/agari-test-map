@@ -13,6 +13,12 @@ This project displays an interactive map of Africa using locally hosted GeoJSON 
    Browsers block direct file access due to CORS. You must run a local server.
    Open a terminal in this directory and run:
 
+   **Option A - Recommended (with CORS support):**
+   ```bash
+   python3 server.py
+   ```
+
+   **Option B - Basic server (may have CORS issues):**
    ```bash
    python3 -m http.server 8080
    ```
@@ -20,6 +26,8 @@ This project displays an interactive map of Africa using locally hosted GeoJSON 
 2. **View Map**:
    Open your browser and navigate to:
    [http://localhost:8080](http://localhost:8080)
+   
+   If you see errors in the browser console about loading GeoJSON files, make sure you're using Option A (server.py).
 
 ## Features
 
@@ -78,5 +86,16 @@ This project's code and configuration files are provided as-is for use with the 
 
 - All geographic data is stored locally in GeoJSON format
 - Province names have been normalized to match standardized naming conventions
-- The map uses system fonts (Arial) and does not require external font services
+- The map uses **Noto Sans Regular** font from MapLibre's demo tiles service for text labels
+- Font glyphs are loaded from `https://demotiles.maplibre.org/font/` (required for MapLibre text rendering)
 - Morocco and Western Sahara boundaries are merged with a distinct border line overlay
+
+## Troubleshooting
+
+If the map doesn't load or you see a blank screen:
+
+1. **Check the browser console** (F12 → Console tab) for errors
+2. **Ensure you're using `server.py`** - The basic Python HTTP server may have CORS issues
+3. **Verify all GeoJSON files are present** - Run `ls *.geojson` to check
+4. **Clear browser cache** - Hard refresh with Ctrl+Shift+R (Windows/Linux) or Cmd+Shift+R (Mac)
+5. **Check port 8080 is available** - The server will show an error if the port is in use

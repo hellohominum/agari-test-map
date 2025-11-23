@@ -1,6 +1,7 @@
 {
     "version": 8,
     "name": "Local Africa Map",
+    "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
     "sources": {
         "countries": {
             "type": "geojson",
@@ -132,9 +133,7 @@
             "layout": {
                 "text-field": "{label_name}",
                 "text-font": [
-                    "Arial Unicode MS Bold",
-                    "Arial Bold",
-                    "sans-serif"
+                    "Noto Sans Regular"
                 ],
                 "text-size": 12,
                 "text-transform": "uppercase",
@@ -156,9 +155,7 @@
             "layout": {
                 "text-field": "{name}",
                 "text-font": [
-                    "Arial Unicode MS Regular",
-                    "Arial",
-                    "sans-serif"
+                    "Noto Sans Regular"
                 ],
                 "text-size": 10
             },
