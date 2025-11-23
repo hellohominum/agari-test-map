@@ -1,0 +1,172 @@
+{
+    "version": 8,
+    "name": "Local Africa Map",
+    "sources": {
+        "countries": {
+            "type": "geojson",
+            "data": "./countries_africa.geojson"
+        },
+        "countries_labels": {
+            "type": "geojson",
+            "data": "./countries_labels.geojson"
+        },
+        "provinces": {
+            "type": "geojson",
+            "data": "./provinces_filtered.geojson"
+        },
+        "provinces_labels": {
+            "type": "geojson",
+            "data": "./provinces_labels.geojson"
+        },
+        "western-sahara": {
+            "type": "geojson",
+            "data": "./western_sahara.geojson"
+        },
+        "lakes": {
+            "type": "geojson",
+            "data": "./lakes.geojson"
+        },
+        "rivers": {
+            "type": "geojson",
+            "data": "./rivers.geojson"
+        }
+    },
+    "layers": [
+        {
+            "id": "background",
+            "type": "background",
+            "paint": {
+                "background-color": "#aadaff"
+            }
+        },
+        {
+            "id": "admin-0-fill",
+            "type": "fill",
+            "source": "countries",
+            "paint": {
+                "fill-color": "#f5f5f5"
+            }
+        },
+        {
+            "id": "water-fill",
+            "type": "fill",
+            "source": "lakes",
+            "paint": {
+                "fill-color": "#aadaff"
+            }
+        },
+        {
+            "id": "water-line",
+            "type": "line",
+            "source": "rivers",
+            "paint": {
+                "line-color": "#aadaff",
+                "line-width": 1
+            }
+        },
+        {
+            "id": "admin-0-boundary",
+            "type": "line",
+            "source": "countries",
+            "layout": {
+                "line-join": "round",
+                "line-cap": "round"
+            },
+            "paint": {
+                "line-color": "#b8b8b8",
+                "line-width": 1
+            }
+        },
+        {
+            "id": "admin-1-boundary",
+            "type": "line",
+            "source": "provinces",
+            "minzoom": 3,
+            "layout": {
+                "line-join": "round",
+                "line-cap": "round"
+            },
+            "paint": {
+                "line-color": "#cccccc",
+                "line-width": 0.8,
+                "line-opacity": [
+                    "interpolate",
+                    [
+                        "linear"
+                    ],
+                    [
+                        "zoom"
+                    ],
+                    3,
+                    0,
+                    4,
+                    0.2,
+                    5,
+                    0.6,
+                    6,
+                    1
+                ],
+                "line-dasharray": [
+                    2,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "western-sahara-line",
+            "type": "line",
+            "source": "western-sahara",
+            "layout": {
+                "line-join": "round",
+                "line-cap": "round"
+            },
+            "paint": {
+                "line-color": "#b8b8b8",
+                "line-width": 1
+            }
+        },
+        {
+            "id": "country-label",
+            "type": "symbol",
+            "source": "countries_labels",
+            "layout": {
+                "text-field": "{label_name}",
+                "text-font": [
+                    "Arial Unicode MS Bold",
+                    "Arial Bold",
+                    "sans-serif"
+                ],
+                "text-size": 12,
+                "text-transform": "uppercase",
+                "text-letter-spacing": 0.1,
+                "text-allow-overlap": true,
+                "text-ignore-placement": true
+            },
+            "paint": {
+                "text-color": "#5f6368",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1
+            }
+        },
+        {
+            "id": "province-label",
+            "type": "symbol",
+            "source": "provinces_labels",
+            "minzoom": 6,
+            "layout": {
+                "text-field": "{name}",
+                "text-font": [
+                    "Arial Unicode MS Regular",
+                    "Arial",
+                    "sans-serif"
+                ],
+                "text-size": 10
+            },
+            "paint": {
+                "text-color": "#757575",
+                "text-halo-color": "#ffffff",
+                "text-halo-width": 1
+            }
+        }
+    ]
+}
